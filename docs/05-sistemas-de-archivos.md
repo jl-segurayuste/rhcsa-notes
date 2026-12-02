@@ -309,7 +309,7 @@ El "s" al final de los permisos indica que el GID está configurado.
    sudo chown nuevo_propietario:nuevo_grupo archivo_o_directorio
    ```
 
-3. **Comprobar configuración de [SELinux](https://access.redhat.com/documentation/es-es/red_hat_enterprise_linux/8/html/using_selinux/index):** si SELinux está habilitado, verifica si está causando problemas:
+3. **Comprobar configuración de [SELinux](https://docs.redhat.com/es/documentation/red_hat_enterprise_linux/8/html/using_selinux/index):** si SELinux está habilitado, verifica si está causando problemas:
 
    ```shell
    getenforce

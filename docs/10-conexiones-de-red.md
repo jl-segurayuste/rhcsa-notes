@@ -412,7 +412,7 @@ systemctl is-enabled sshd
 > `systemctl restart network`. En RHEL 8 el servicio `network` está obsoleto y en RHEL 9 ya no existe; los
 > perfiles nuevos se guardan como *keyfiles* en `/etc/NetworkManager/system-connections/`.
 
-En RHEL 8 y versiones más recientes, la configuración de red ha transicionado hacia `nmcli` y NetworkManager. Con NetworkManager, también puedes configurar interfaces mediante la interfaz gráfica [`nmtui`](https://access.redhat.com/documentation/es-es/red_hat_enterprise_linux/8/html/configuring_basic_system_settings/adding-a-connection-profile-using-nmtui_configuring-and-managing-network-access) o mediante comandos `nmcli`.
+En RHEL 8 y versiones más recientes, la configuración de red ha transicionado hacia `nmcli` y NetworkManager. Con NetworkManager, también puedes configurar interfaces mediante la interfaz gráfica [`nmtui`](https://docs.redhat.com/es/documentation/red_hat_enterprise_linux/8/html/configuring_basic_system_settings/adding-a-connection-profile-using-nmtui_configuring-and-managing-network-access) o mediante comandos `nmcli`.
 
 ## Nombre de host
 

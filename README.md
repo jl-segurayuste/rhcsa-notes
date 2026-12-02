@@ -1,5 +1,8 @@
 # RHCSA Notes
 
+[![Enlaces](https://github.com/jl-segurayuste/rhcsa-notes/actions/workflows/enlaces.yml/badge.svg)](https://github.com/jl-segurayuste/rhcsa-notes/actions/workflows/enlaces.yml)
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green.svg)](LICENSE)
+
 Apuntes de estudio y ejercicios de práctica para la certificación **Red Hat Certified System Administrator (RHCSA)**, organizados como libro de referencia en Markdown.
 
 ## Versión: RHEL 8, 9 y 10

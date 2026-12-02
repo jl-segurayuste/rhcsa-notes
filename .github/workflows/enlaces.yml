@@ -1,0 +1,26 @@
+name: Enlaces
+
+# Comprueba que los enlaces entre apuntes (ficheros y anclas de sección)
+# apuntan a algo que existe. Los externos no se comprueban: muchos son
+# ejemplos del examen (content.example.com, localhost…) y la documentación
+# de Red Hat rechaza a los robots.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  enlaces:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --include-fragments --no-progress './**/*.md'
+          fail: true
