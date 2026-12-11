@@ -1,14 +1,12 @@
 # Examen para practicar
 
-> [Adjunto no migrado: `Rhel8-Questions-Answers.pdf` — documento PDF adjunto a la página original de Notion, alojado en un enlace S3 firmado no descargable directamente. Revisar manualmente en Notion si se necesita su contenido.]
+Examen de práctica al estilo del EX200, dividido en dos secciones. No contiene preguntas del examen oficial: es material de repaso, como el resto de `examenes-practica/`.
 
-Esta página contenía originalmente un índice/tabla de contenidos (generado a partir de un documento Word) y el desarrollo de un examen de práctica completo ("Exam Real"), dividido en dos secciones.
+> **Nota:** la página original enlazaba además a copias de varios ejercicios que ya están migrados con su propio fichero en [`ejercicios-memorizar/`](../ejercicios-memorizar/): *Cambiar la contraseña de root sin saber cual es*, *Logs remotos*, *Añadir servidor DNS*, *Instalar un paquete desde FTP*, *Cambiar hostname y la IP*, *Crear usuarios con grupos específicos*, *Crear partición Swap*, *Crear usuario con UID y contraseña*, *Configurar servidor FTP*, *Instalar HTTP server*, *Configurar la Autenticación LDAP*, *Configuración de autofs para Directorio Home Automontado*, *Sincronización de servidor NTP*, *Cambiar el Tamaño de un Volumen Lógico*, *Crear repositorio con la ISO automontada*, *Configurar valores predeterminados para nuevos usuarios*, *Ejercicio de LVM con PE*, *Búsqueda y ejecución con find*, *Tarea programada crontab*, *Crear VDO* y *Crear usuario con permisos para cambiar contraseña*. Consulta esos ficheros para el detalle paso a paso; aquí se conserva únicamente el enunciado del examen de práctica.
 
-> **Nota:** la página original enlazaba además a copias de varios ejercicios que ya están migrados con su propio fichero en [`ejercicios-memorizar/`](../ejercicios-memorizar/): *Cambiar la contraseña de root sin saber cual es*, *Logs remotos*, *Añadir servidor DNS*, *Instalar un paquete desde FTP*, *Cambiar hostname y la IP*, *Crear usuarios con grupos específicos*, *Crear partición Swap*, *Crear usuario con UID y contraseña*, *Configurar servidor FTP*, *Instalar HTTP server*, *Configurar la Autenticación LDAP*, *Configuración de autofs para Directorio Home Automontado*, *Sincronización de servidor NTP*, *Cambiar el Tamaño de un Volumen Lógico*, *Crear repositorio con la ISO automontada*, *Configurar valores predeterminados para nuevos usuarios*, *Ejercicio de LVM con PE*, *Búsqueda y ejecución con find*, *Tarea programada crontab*, *Crear VDO* y *Crear usuario con permisos para cambiar contraseña*. Consulta esos ficheros para el detalle paso a paso; aquí se conserva únicamente el enunciado del examen tal cual aparecía en la página original.
+## Enunciado
 
-## Exam Real
-
-### Secction I
+### Sección I
 
 #### 1] IP-Configuration
 
@@ -75,7 +73,7 @@ Create a tar file `/tmp/root.tar.gz` that compresses `/root`.
 
 *(Ver detalle en [`teoria-memorizar/httpd-port-labeling.md`](../teoria-memorizar/httpd-port-labeling.md).)*
 
-### Secction II
+### Sección II
 
 #### 1] Root Password
 
