@@ -206,11 +206,7 @@ En resumen, ambas configuraciones son válidas y tienen sus propios conjuntos de
 - Segundo se crea la partición root que se montará en `/`. Se crea el `rootvg` y se le asigna todo el espacio libre al vg para que luego permita aumentar los lv una vez instalado el sistema. En caso de no haber hecho este ajuste, al iniciar el sistema operativo el pv o vg no verá el espacio que sobra del disco, ya que la partición sda2 está creada con espacio sin ocupar.
 - Se crea el resto de particiones con sus lvs:
 
-  > [Contenido no disponible: la página de origen contenía un bloque sincronizado (`synced block`) de Notion que referencia contenido de otra página no compartida con esta integración. Notion no permitió recuperar ese contenido; para verlo habría que compartir la página de origen o copiar el bloque directamente.]
-
   - `/opt` 1GB
   - `/usr` 4GB
   - `/tmp` 1GB
-  - `/swap` 500M (no olvides asignar el formato swap)
-
-> [Imagen no migrada: captura de pantalla de la plantilla de particionado LVM en el instalador de CentOS 7, mostrando las particiones /boot, root vg y los lvs de /opt, /usr, /tmp y swap]
+  - `swap` 500M: sin punto de montaje y con el tipo de sistema de ficheros «swap»

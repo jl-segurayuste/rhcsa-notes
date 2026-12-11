@@ -16,7 +16,7 @@ Para configurar tu sistema para montar automáticamente la ISO del disco de inst
    lsblk
    ```
 
-   > [Imagen no migrada: captura de pantalla de la salida de `lsblk` mostrando el dispositivo del CD-ROM/ISO]
+   La unidad óptica con la ISO aparece como `sr0`, de tipo (`TYPE`) `rom`. Con `lsblk -f` se ve además su sistema de ficheros, `iso9660`.
 
 3. **Configurar el montaje automático de la ISO**: edita el archivo `/etc/fstab` para añadir una entrada que monte automáticamente la ISO en el arranque del sistema.
 

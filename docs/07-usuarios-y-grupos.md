@@ -112,7 +112,17 @@ sudo chage -l nombre_usuario
 
 Esto mostrará información detallada sobre la configuración de contraseñas para el usuario especificado.
 
-> [Imagen no migrada: captura de pantalla de salida de ejemplo de `chage -l` (Untitled.png), adjunta en la página original de Notion]
+Ejemplo real (AlmaLinux 9.9) tras `chage -M 90 -m 1 -W 7 operador`:
+
+```text
+Last password change					: Dec 11, 2026
+Password expires					: Mar 11, 2027
+Password inactive					: never
+Account expires						: never
+Minimum number of days between password change		: 1
+Maximum number of days between password change		: 90
+Number of days of warning before password expires	: 7
+```
 
 ### Notas Adicionales
 

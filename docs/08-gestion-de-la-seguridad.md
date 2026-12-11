@@ -405,7 +405,21 @@ Las ACLs permiten asignar permisos de lectura, escritura y ejecución a usuarios
 >
 > **Atención:** Hay que tener en cuenta que se debe estar en el directorio desde dónde se quiere realizar la copia de seguridad, ya sea de manera recursiva o solo del directorio indicado. Si no se ubica dentro del directorio desde el que se quiere realizar la copia, dará problemas con la ruta.
 >
-> > [Imagen no migrada: Captura de pantalla del error producido al ejecutar la copia de seguridad de ACL sin estar situado en la ruta correcta]
+> `getfacl` guarda las rutas **relativas** (quita la `/` inicial y lo avisa), y `setfacl --restore` las interpreta desde el directorio actual. Si restauras desde otro sitio, no las encuentra (salida real en AlmaLinux 9.9):
+>
+> ```text
+> # cd /
+> # getfacl -R /srv/proyecto > /root/backup.acl
+> getfacl: Removing leading '/' from absolute path names
+> getfacl: Removing leading '/' from absolute path names
+> # cd /root
+> # setfacl --restore=backup.acl
+> Warning: option --restore=file is unsafe without option -P (--physical) as it traverses symbolic links in pathnames
+> setfacl: srv/proyecto: No such file or directory
+> setfacl: srv/proyecto/docs: No such file or directory
+> ```
+>
+> Desde `/` (el mismo directorio en el que se hizo la copia) funciona: `cd / && setfacl --restore=/root/backup.acl`. El aviso `Warning: option --restore=file is unsafe…` lo dan las versiones recientes de `acl`: sin `-P` (`--physical`), `--restore` sigue los enlaces simbólicos que encuentre en las rutas; con `-P` no los sigue.
 >
 > Se muestra el comando con el que se realiza la copia de seguridad:
 > ```shell
@@ -481,14 +495,30 @@ Por lo tanto, este comando otorga al grupo `sales` permisos de lectura y ejecuci
 
 > **Nota:** Cuando ves un símbolo "+" al final de la lista de permisos, como en "drwxr-xr-x+", indica que hay configuraciones de ACL (Listas de Control de Acceso) aplicadas al archivo o directorio.
 >
-> > [Imagen no migrada: Captura de pantalla de un listado `ls -l` mostrando el símbolo "+" al final de los permisos indicando ACL aplicadas]
+> ```text
+> $ ls -l /srv
+> total 4
+> drwxrwxr-x+ 3 root root 4096 Dec 11 06:33 proyecto
+> ```
 >
 > Para ver las ACL específicas aplicadas a un archivo o directorio, puedes usar el comando `getfacl`.
 > ```bash
 > getfacl nombre_del_directorio
 > ```
 >
-> > [Imagen no migrada: Captura de pantalla de la salida del comando `getfacl` sobre un directorio]
+> ```text
+> $ getfacl /srv/proyecto
+> # file: srv/proyecto
+> # owner: root
+> # group: root
+> user::rwx
+> user:operador:rwx
+> group::r-x
+> mask::rwx
+> other::r-x
+> ```
+>
+> Con una ACL de usuario, los permisos de grupo que muestra `ls -l` son los de la **máscara** (`mask::rwx`), no los del grupo propietario (`group::r-x`): por eso el listado anterior enseña `rwx` en el grupo.
 
 Comandos adicionales relacionados con ACL (Listas de Control de Acceso) que pueden ser útiles:
 
@@ -691,7 +721,13 @@ Las etiquetas de contexto definen la naturaleza del objeto, y las reglas de SELi
 
 Cada etiqueta de contexto siempre consta de tres partes diferentes:
 
-> [Imagen no migrada: Diagrama ilustrando las tres partes de una etiqueta de contexto SELinux (usuario, rol, tipo)]
+```text
+system_u:object_r:httpd_sys_content_t:s0
+└──┬───┘ └──┬───┘ └────────┬────────┘ └┬┘
+ usuario    rol           tipo        nivel (MLS/MCS)
+```
+
+Es la etiqueta por defecto de `/var/www/html` (se ve con `ls -Zd /var/www/html`). La cuarta parte, el nivel de sensibilidad, solo se usa con las políticas MLS/MCS y no entra en el examen.
 
 - **Usuario**: El usuario puede ser reconocido por `_u` en la etiqueta de contexto; generalmente está configurado como `system_u` en la mayoría de los directorios. Los usuarios de SELinux no son los mismos que los usuarios de Linux, y no son importantes en el examen de RHCSA.
 - **Rol**: El rol puede ser reconocido por `_r` en la etiqueta de contexto. La mayoría de los objetos están etiquetados con el rol `object_r`. En la gestión avanzada de SELinux, usuarios específicos de SELinux pueden ser asignados permisos a roles de SELinux específicos. Para el examen de RHCSA, no es necesario que sepas cómo configurar roles.

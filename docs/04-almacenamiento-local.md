@@ -228,7 +228,12 @@ Para poder crear uno, es necesario tener una partición o disco que no esté asi
 vgcreate vgnombre /dev/sdx
 ```
 
-> [Imagen no migrada: captura de pantalla mostrando la salida de `vgcreate` al crear un volume group ocupando un disco completo sin particiones]
+Si el disco aún no es un *physical volume*, `vgcreate` lo inicializa antes (hace el `pvcreate` por ti) y lo indica en la salida:
+
+```text
+  Physical volume "/dev/sdx" successfully created.
+  Volume group "vgnombre" successfully created
+```
 
 El inconveniente que tiene al crearlo así es que el *volume group* ocupará el 100% del disco añadido.
 
@@ -238,7 +243,12 @@ El inconveniente que tiene al crearlo así es que el *volume group* ocupará el 
 vgcreate vgnombre2 /dev/sdiX
 ```
 
-> [Imagen no migrada: captura de pantalla mostrando la salida de `vgcreate` al crear un volume group sobre una partición concreta del disco]
+La salida es la misma, con la partición en lugar del disco:
+
+```text
+  Physical volume "/dev/sdiX" successfully created.
+  Volume group "vgnombre2" successfully created
+```
 
 De este modo se crea con el tamaño que se necesita y pudiendo utilizar el resto del disco para otras particiones y otros pv.
 

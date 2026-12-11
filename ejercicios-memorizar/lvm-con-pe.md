@@ -4,7 +4,7 @@ Para realizar este ejercicio, que consiste en crear un grupo de volúmenes (Volu
 
 > **Nota:** primero se crea una partición de 2G para que luego el VG se cree con el tamaño que solicita para el VG.
 >
-> [Imagen no migrada: captura de pantalla mostrando la partición de 2G creada, previa a la creación del VG]
+> Por ejemplo, con `fdisk /dev/sdb`: `n` (nueva), `p` (primaria), `1`, Intro (primer sector por defecto), `+2G`, `t` y `8e` (tipo Linux LVM) y `w` para guardar. Compruébalo con `lsblk /dev/sdb`: debe aparecer `sdb1` de `2G`, y el VG se crea sobre esa partición (`/dev/sdb1`).
 
 ## 1. Crear un Grupo de Volúmenes (Volume Group)
 

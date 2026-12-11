@@ -26,7 +26,7 @@ cambian los comandos entre versiones (`yum`/`dnf`, `ifcfg-*`/keyfile de NetworkM
 | [`ejercicios-memorizar/`](ejercicios-memorizar/) | 29 | 28 ejercicios recurrentes + 1 variante (reset de root en Debian) |
 | [`examenes-practica/`](examenes-practica/) | 6 | Índice general + Exam 1 + Exámenes A, B, C y D |
 
-Un puñado de capturas de pantalla, un adjunto PDF y un "synced block" de Notion no se pudieron migrar (quedan anotados con `> [Imagen no migrada: ...]` / `> [Adjunto no migrado: ...]` en el propio fichero donde faltan, para revisar a mano si hace falta su contenido).
+Las capturas de pantalla que no se pudieron migrar se han sustituido por la salida real de los comandos (sacada en AlmaLinux 9.9) o por la explicación de qué hay que buscar. Queda un adjunto PDF sin migrar, anotado en su fichero.
 
 ## Estructura
 
